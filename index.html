@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Marketing Hub - Lifetime Access</title>
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: #131a2c;
+            --neon-green: #00ff66;
+            --neon-blue: #00e5ff;
+            --neon-red: #ff3366;
+            --text-main: #ffffff;
+            --text-muted: #b0b9c8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Top Notification Bar */
+        .top-banner {
+            background: linear-gradient(90deg, #ff3366, #00e5ff);
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.6);
+            animation: pulse-banner 2s infinite alternate;
+        }
+
+        @keyframes pulse-banner {
+            0% { opacity: 0.9; }
+            100% { opacity: 1; filter: brightness(1.2); }
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(120deg, #fff, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        /* Container & Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 50px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Neon Borders for Products */
+        .prod-whatsapp {
+            border-left: 6px solid var(--neon-green);
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.15);
+        }
+
+        .prod-bundle {
+            border-left: 6px solid var(--neon-blue);
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: #ff3366;
+            color: white;
+            padding: 6px 18px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+        }
+
+        .product-layout {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .product-img-col {
+            flex: 1;
+        }
+
+        .product-info-col {
+            flex: 1.3;
+        }
+
+        .product-img-box {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: #000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .product-img-box img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .product-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .prod-whatsapp .product-title { color: var(--neon-green); }
+        .prod-bundle .product-title { color: var(--neon-blue); }
+
+        .product-desc {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        /* Checkmark Feature List */
+        .feature-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .feature-list li {
+            font-size: 15px;
+            margin-bottom: 12px;
+            position: relative;
+            padding-left: 30px;
+            color: #e2e8f0;
+        }
+
+        .feature-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .prod-whatsapp .feature-list li::before { color: var(--neon-green); }
+        .prod-bundle .feature-list li::before { color: var(--neon-blue); }
+
+        /* Premium Blinking Buttons */
+        .btn-container {
+            margin-top: 25px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 18px 30px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .prod-whatsapp .cta-btn {
+            background: linear-gradient(135deg, #00b344, #00ff66);
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+            animation: blink-green 2s infinite;
+        }
+
+        .prod-bundle .cta-btn {
+            background: linear-gradient(135deg, #0099ff, #00e5ff);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+            animation: blink-blue 2s infinite;
+        }
+
+        /* CSS Glow-Blink Animations */
+        @keyframes blink-green {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 102, 0.4); filter: brightness(1); }
+            50% { box-shadow: 0 0 30px rgba(0, 255, 102, 0.9); filter: brightness(1.25); }
+        }
+
+        @keyframes blink-blue {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 229, 255, 0.4); filter: brightness(1); }
+            50% { box-shadow: 0 0 30px rgba(0, 229, 255, 0.9); filter: brightness(1.25); }
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.3);
+        }
+
+        /* Why Organic Section */
+        .usp-section {
+            background: #111827;
+            padding: 45px;
+            border-radius: 16px;
+            border: 1px dashed rgba(255,255,255,0.1);
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .usp-section h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .usp-grid {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .usp-box {
+            flex: 1;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .usp-box h4 {
+            font-size: 18px;
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+        }
+
+        .usp-box p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #4b5563;
+            font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 60px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .product-layout, .usp-grid {
+                flex-direction: column;
+            }
+            header h1 {
+                font-size: 32px;
+            }
+            .product-card {
+                padding: 25px 20px;
+            }
+            .product-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        🔥 ONE-TIME PAYMENT • LIFETIME ACCESS • NO MONTHLY FEES
+    </div>
+
+    <header>
+        <h1>Automate & Scale Your Marketing</h1>
+        <p>Expensive tools aur costly paid ads ko kahein bye! Direct real customers tak pahunchein bina kisi monthly subscription ke.</p>
+    </header>
+
+    <div class="container">
+        <div class="products-grid">
+
+            <!-- PRODUCT 1: WhatsApp Bulk Sender -->
+            <div class="product-card prod-whatsapp">
+                <div class="product-badge">Best Seller</div>
+                <div class="product-layout">
+                    <div class="product-img-col">
+                        <div class="product-img-box">
+                            <img src="https://i.postimg.cc/Gt3pDdnS/IMG-20260601-WA0013.jpg" alt="WhatsApp Bulk Sender Tool">
+                        </div>
+                    </div>
+                    <div class="product-info-col">
+                        <h2 class="product-title">WhatsApp Bulk Sender</h2>
+                        <p class="product-desc">Bina manual messaging ke hazaron prospects tak ek sath automated promotional offers, product updates aur notifications send karke apni sales boost karein.</p>
+                        
+                        <ul class="feature-list">
+                            <li><strong>Send Unlimited Bulk Messages:</strong> Bina kisi limit ke hazaron customers tak direct reach.</li>
+                            <li><strong>Easy Contacts Import:</strong> Excel, CSV ya direct phone lists seconds mein upload karein.</li>
+                            <li><strong>One-Click Campaign Launch:</strong> Super easy interface, koi technical knowledge nahi chahiye.</li>
+                            <li><strong>Auto Reply & Smart Scheduling:</strong> Automated chats aur messaging timings ko schedule karein.</li>
+                            <li><strong>Lifetime Access:</strong> Pay once and use forever, koi extra monthly charge nahi.</li>
+                        </ul>
+
+                        <div class="btn-container">
+                            <a href="https://superprofile.bio/vp/69ad1ef0d2f91200131d9210" target="_blank" class="cta-btn">Get WhatsApp Sender Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2: Ultimate Group Links Bundle -->
+            <div class="product-card prod-bundle">
+                <div class="product-badge">Super Value</div>
+                <div class="product-layout">
+                    <div class="product-img-col">
+                        <div class="product-img-box">
+                            <img src="https://i.postimg.cc/VNyLRjcF/IMG-20260601-WA0014.jpg" alt="Ultimate Group Links Bundle">
+                        </div>
+                    </div>
+                    <div class="product-info-col">
+                        <h2 class="product-title">8000+ FB & 20000+ WA Group Links Bundle</h2>
+                        <p class="product-desc">Highly active aur interest-based communities ka complete verified database. Direct target audience tak pahunchne ka sabse powerpack organic asset.</p>
+                        
+                        <ul class="feature-list">
+                            <li><strong>28,000+ Verified Group Links:</strong> Active Facebook aur WhatsApp groups ka access.</li>
+                            <li><strong>Multiple Profitable Niches:</strong> Digital marketing, e-commerce, crypto, finance aur freelancing groups.</li>
+                            <li><strong>Zero Ad Spend Marketing:</strong> Paid advertisement par paise barbad karna band karein.</li>
+                            <li><strong>Instant Digital Download:</strong> Ready-to-use, clean format me direct file download access.</li>
+                        </ul>
+
+                        <div class="btn-container">
+                            <a href="https://superprofile.bio/vp/69996098db64ba0013ab921f" target="_blank" class="cta-btn">Download Group Bundle Instantly</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Trust section -->
+        <div class="usp-section">
+            <h3>Why Organic Traffic Assets Work Better Than Ads?</h3>
+            <p style="color: var(--text-muted); max-width: 750px; margin: 0 auto; font-size: 15px;">Paid Ads tabhi tak chalte hain jab tak aap lagatar paise dete hain. Yeh automated tools aur group database aapko organic growth, lifetime traffic aur consistent sales dete hain.</p>
+            <div class="usp-grid">
+                <div class="usp-box">
+                    <h4>Direct Access</h4>
+                    <p>Apne message ko seedhe active buyers ke inbox aur groups tak deliver karein.</p>
+                </div>
+                <div class="usp-box">
+                    <h4>Higher Trust</h4>
+                    <p>Niche-targeted communities ke sath real engagement aur max conversion built hota hai.</p>
+                </div>
+                <div class="usp-box">
+                    <h4>Maximum ROI</h4>
+                    <p>One-time payment ka matlab hai direct customer acquisition bina ad budget barbad kiye.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Premium Marketing Tools. All Rights Reserved. Secure payment gateways integration included via official link access.
+    </footer>
+
+</body>
+</html>
